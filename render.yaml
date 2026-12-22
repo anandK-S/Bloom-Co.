@@ -13,6 +13,8 @@ services:
         value: Fresh Handcrafted Bouquets
       - key: THEME_COLOR
         value: "#5c715e"
+      - key: WHATSAPP_NUMBER
+        sync: false
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET

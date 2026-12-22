@@ -63,7 +63,10 @@
       const {
         apiBaseUrl = '',
         amount,
+        items = null,
+        delivery = null,
         itemName = 'Digital Service',
+        customerName = '',
         customerEmail = '',
         customerPhone = '',
         notes = {},
@@ -73,19 +76,23 @@
       } = options || {};
 
       try {
+        const payload = Array.isArray(items) && items.length > 0
+          ? { items, delivery: delivery || {} }
+          : { amount, notes: { itemName, ...notes } };
+
         const orderRes = await fetch(`${apiBaseUrl}/api/create-order`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            amount,
-            notes: { itemName, ...notes },
-          }),
+          body: JSON.stringify(payload),
         });
 
         const orderData = await orderRes.json();
         if (!orderRes.ok || !orderData.success) {
           throw new Error(orderData.error || 'Could not create order');
         }
+
+        const displayAmount = orderData.amountInRupees || amount;
+        const displayDescription = orderData.summary || itemName || orderData.brandDescription;
 
         const verifyAndFinish = async (paymentPayload) => {
           const verifyRes = await fetch(`${apiBaseUrl}/api/verify-payment`, {
@@ -97,16 +104,22 @@
           if (!verifyRes.ok || !verifyData.verified) {
             throw new Error(verifyData.error || 'Payment verification failed');
           }
-          if (onSuccess) onSuccess(verifyData);
+          if (onSuccess) {
+            onSuccess({
+              ...verifyData,
+              amountInRupees: displayAmount,
+              summary: displayDescription,
+            });
+          }
         };
 
         if (orderData.mode === 'demo') {
           showDemoModal({
             brandName: orderData.brandName,
-            description: itemName || orderData.brandDescription,
-            amountInRupees: amount,
+            description: displayDescription,
+            amountInRupees: displayAmount,
             order: orderData.order,
-            onComplete: (payload) => verifyAndFinish(payload).catch((e) => onError && onError(e)),
+            onComplete: (p) => verifyAndFinish(p).catch((e) => onError && onError(e)),
             onCancel,
           });
           return;
@@ -119,11 +132,12 @@
           amount: orderData.order.amount,
           currency: orderData.order.currency,
           name: orderData.brandName,
-          description: itemName || orderData.brandDescription,
+          description: displayDescription,
           order_id: orderData.order.id,
           prefill: {
+            name: customerName || (delivery && delivery.name) || '',
             email: customerEmail,
-            contact: customerPhone,
+            contact: customerPhone || (delivery && delivery.phone) || '',
           },
           theme: {
             color: orderData.themeColor || '#5c715e',

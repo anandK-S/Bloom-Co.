@@ -7,6 +7,11 @@ const {
   verifyPaymentSignature,
   verifyWebhookSignature,
 } = require('./razorpay');
+const {
+  CATALOG,
+  calculateCartTotal,
+  sanitizeDeliveryNotes,
+} = require('./catalog');
 
 function loadEnvFile(envPath) {
   if (!fs.existsSync(envPath)) return;
@@ -45,7 +50,8 @@ function getConfig() {
     allowedOrigin: process.env.ALLOWED_ORIGIN || '*',
     brandName: process.env.BRAND_NAME || 'Your Brand Name',
     brandDescription: process.env.BRAND_DESCRIPTION || 'Secure Digital Payment',
-    themeColor: process.env.THEME_COLOR || '#2563EB',
+    themeColor: process.env.THEME_COLOR || '#5c715e',
+    whatsappNumber: (process.env.WHATSAPP_NUMBER || '').replace(/[^\d]/g, ''),
     keyId,
     keySecret,
     webhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET || '',
@@ -126,6 +132,11 @@ function createServer() {
       return;
     }
 
+    if (req.method === 'GET' && urlPath === '/api/products') {
+      sendJson(res, 200, { success: true, products: CATALOG }, cfg.allowedOrigin);
+      return;
+    }
+
     if (req.method === 'GET' && urlPath === '/api/config') {
       sendJson(
         res,
@@ -136,6 +147,7 @@ function createServer() {
           brandName: cfg.brandName,
           brandDescription: cfg.brandDescription,
           themeColor: cfg.themeColor,
+          whatsappNumber: cfg.whatsappNumber || null,
         },
         cfg.allowedOrigin
       );
@@ -146,11 +158,39 @@ function createServer() {
       try {
         const raw = await readBody(req);
         const body = raw ? JSON.parse(raw) : {};
+
+        let authoritativeAmount = body.amount;
+        let summary = '';
+        let orderNotes = {};
+
+        // Server-side price lock: when cart items are provided, ALWAYS compute
+        // total from src/catalog.js and ignore any client-supplied amount.
+        if (Array.isArray(body.items) && body.items.length > 0) {
+          const calc = calculateCartTotal(body.items);
+          authoritativeAmount = calc.total;
+          summary = calc.summary;
+          orderNotes = {
+            items: summary.slice(0, 240),
+            ...sanitizeDeliveryNotes(body.delivery || {}),
+          };
+        } else if (body.notes && typeof body.notes === 'object') {
+          orderNotes = sanitizeDeliveryNotes({
+            name: body.notes.name,
+            phone: body.notes.phone,
+            address: body.notes.address,
+            slot: body.notes.slot,
+            giftNote: body.notes.giftNote,
+          });
+          if (typeof body.notes.itemName === 'string') {
+            orderNotes.items = body.notes.itemName.slice(0, 240);
+          }
+        }
+
         const result = await createOrder({
-          amountInRupees: body.amount,
+          amountInRupees: authoritativeAmount,
           currency: body.currency || 'INR',
           receipt: body.receipt,
-          notes: body.notes || {},
+          notes: orderNotes,
           keyId: cfg.keyId,
           keySecret: cfg.keySecret,
         });
@@ -165,6 +205,8 @@ function createServer() {
             brandName: cfg.brandName,
             brandDescription: cfg.brandDescription,
             themeColor: cfg.themeColor,
+            amountInRupees: authoritativeAmount,
+            summary: summary || undefined,
             order: result.order,
           },
           cfg.allowedOrigin

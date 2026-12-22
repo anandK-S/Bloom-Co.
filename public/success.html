@@ -4,48 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Order Confirmed — Bloom &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
     body { margin: 0; background: linear-gradient(135deg, #faf7f2 0%, #eef2ed 100%); color: #2f332e; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; position: relative; }
 
-    /* Subtle Falling Petals */
     .petal { position: fixed; top: -20px; font-size: 18px; opacity: 0.85; pointer-events: none; animation: fall linear forwards; z-index: 1; }
     @keyframes fall {
       to { transform: translateY(108vh) rotate(360deg); opacity: 0; }
     }
 
-    .card { position: relative; z-index: 2; background: #fff; border: 1px solid #f2e4e4; border-radius: 22px; max-width: 460px; width: 100%; padding: 32px 26px; box-shadow: 0 20px 50px rgba(37, 69, 54, 0.1); text-align: center; animation: cardUp .45s cubic-bezier(.2,.8,.2,1); }
+    .card { position: relative; z-index: 2; background: #fff; border: 1px solid #ebe4d9; border-radius: 22px; max-width: 480px; width: 100%; padding: 32px 26px; box-shadow: 0 20px 50px rgba(47, 51, 46, 0.08); text-align: center; animation: cardUp .45s cubic-bezier(.2,.8,.2,1); }
     @keyframes cardUp {
       from { opacity: 0; transform: translateY(20px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .brand { font-family: Georgia, serif; font-size: 20px; font-weight: bold; color: #2f332e; margin-bottom: 18px; }
+    .brand { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 600; color: #2f332e; margin-bottom: 16px; }
     .brand span { color: #5c715e; font-style: italic; }
 
-    .check-wrap { width: 68px; height: 68px; border-radius: 50%; background: #e8f0e7; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; animation: popCheck .5s cubic-bezier(.34,1.56,.64,1); }
-    .check-circle { width: 48px; height: 48px; border-radius: 50%; background: #5c715e; color: #fff; font-size: 26px; line-height: 48px; font-weight: 800; }
+    .check-wrap { width: 66px; height: 66px; border-radius: 50%; background: #eef2ed; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; animation: popCheck .5s cubic-bezier(.34,1.56,.64,1); }
+    .check-circle { width: 46px; height: 46px; border-radius: 50%; background: #5c715e; color: #fff; font-size: 24px; line-height: 46px; font-weight: 800; }
     @keyframes popCheck {
       0% { transform: scale(0.3); opacity: 0; }
       70% { transform: scale(1.12); }
       100% { transform: scale(1); opacity: 1; }
     }
 
-    .status-pill { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
-    h1 { margin: 0 0 6px; font-size: 24px; color: #254536; font-family: Georgia, serif; }
-    .subtitle { margin: 0 0 22px; color: #64748b; font-size: 14px; line-height: 1.5; }
+    .status-pill { display: inline-block; background: #eef2ed; color: #455747; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 6px; font-size: 26px; color: #2f332e; font-family: 'Playfair Display', Georgia, serif; }
+    .subtitle { margin: 0 0 20px; color: #6c7069; font-size: 14px; line-height: 1.5; }
 
-    .receipt { background: #fffaf8; border: 1px dashed #e2c9cf; border-radius: 14px; padding: 16px; text-align: left; margin-bottom: 22px; font-size: 13px; }
-    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f5eaec; }
+    .receipt { background: #faf7f2; border: 1px dashed #d8cfc2; border-radius: 14px; padding: 16px; text-align: left; margin-bottom: 18px; font-size: 13px; }
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #efeae2; }
     .row:last-child { border-bottom: none; padding-bottom: 0; }
     .row:first-child { padding-top: 0; }
-    .label { color: #64748b; flex-shrink: 0; }
-    .val { color: #0f172a; font-weight: 600; text-align: right; word-break: break-all; }
-    .copy-btn { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 11px; padding: 2px 7px; margin-left: 6px; cursor: pointer; color: #254536; font-weight: 600; }
-    .copy-btn:hover { background: #f1f5f9; }
+    .label { color: #6c7069; flex-shrink: 0; }
+    .val { color: #2f332e; font-weight: 600; text-align: right; word-break: break-word; }
+    .copy-btn { background: #fff; border: 1px solid #ebe4d9; border-radius: 6px; font-size: 11px; padding: 2px 7px; margin-left: 6px; cursor: pointer; color: #455747; font-weight: 600; }
+    .copy-btn:hover { background: #eef2ed; }
+
+    .wa-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; background: #25D366; color: #fff; text-decoration: none;
+      padding: 13px 16px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      margin-bottom: 10px; box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+      transition: transform 0.16s ease, filter 0.2s ease;
+    }
+    .wa-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
 
     .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { flex: 1; min-width: 140px; padding: 12px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: transform .15s ease, background .2s ease; text-align: center; }
+    .btn { flex: 1; min-width: 140px; padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; transition: transform .15s ease, background .2s ease; text-align: center; }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: #5c715e; color: #fff; }
     .btn-primary:hover { background: #455747; }
@@ -57,7 +68,7 @@
 
     @media print {
       body { background: #fff; padding: 0; }
-      .petal, .actions, .copy-btn, .note { display: none !important; }
+      .petal, .wa-btn, .actions, .copy-btn, .note { display: none !important; }
       .card { box-shadow: none; border: 1px solid #ddd; }
     }
   </style>
@@ -72,7 +83,7 @@
 
     <div class="status-pill">Payment Verified</div>
     <h1>Order Confirmed!</h1>
-    <p class="subtitle">Thank you for shopping with Bloom &amp; Co. Your order is being lovingly prepared for delivery.</p>
+    <p class="subtitle">Thank you for shopping with Bloom &amp; Co. Send your order summary on WhatsApp for instant delivery tracking.</p>
 
     <div class="receipt">
       <div class="row">
@@ -90,15 +101,35 @@
           <button class="copy-btn" id="copyBtn" onclick="copyPid()" style="display:none;">Copy</button>
         </span>
       </div>
+      <div class="row" id="nameRow" style="display:none;">
+        <span class="label">Recipient</span>
+        <span class="val" id="nameVal">—</span>
+      </div>
+      <div class="row" id="phoneRow" style="display:none;">
+        <span class="label">Phone</span>
+        <span class="val" id="phoneVal">—</span>
+      </div>
+      <div class="row" id="addressRow" style="display:none;">
+        <span class="label">Address</span>
+        <span class="val" id="addressVal">—</span>
+      </div>
+      <div class="row" id="slotRow" style="display:none;">
+        <span class="label">Delivery Slot</span>
+        <span class="val" id="slotVal">—</span>
+      </div>
+      <div class="row" id="giftRow" style="display:none;">
+        <span class="label">Gift Message</span>
+        <span class="val" id="giftVal">—</span>
+      </div>
       <div class="row">
         <span class="label">Date &amp; Time</span>
         <span class="val" id="dateVal">—</span>
       </div>
-      <div class="row">
-        <span class="label">Estimated Delivery</span>
-        <span class="val">Same-Day Delivery 🚚</span>
-      </div>
     </div>
+
+    <a id="waBtn" class="wa-btn" href="#" target="_blank" rel="noopener">
+      <span>💬 Send Order on WhatsApp</span>
+    </a>
 
     <div class="actions">
       <button class="btn btn-outline" onclick="window.print()">Print Receipt</button>
@@ -110,17 +141,20 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const pid = params.get('payment_id');
-    const item = params.get('item');
-    const amount = params.get('amount');
+    const pid = params.get('payment_id') || '';
+    const item = params.get('item') || 'Boutique Order';
+    const amount = params.get('amount') || '';
+    const name = params.get('name') || '';
+    const phone = params.get('phone') || '';
+    const address = params.get('address') || '';
+    const slot = params.get('slot') || '';
+    const gift = params.get('gift') || '';
     const back = params.get('back');
 
     if (back && back.startsWith('/')) {
       document.getElementById('backBtn').href = back;
     }
-    if (item) {
-      document.getElementById('itemVal').textContent = item;
-    }
+    document.getElementById('itemVal').textContent = item;
     if (amount) {
       document.getElementById('amountRow').style.display = 'flex';
       document.getElementById('amountVal').textContent = `₹${amount}.00`;
@@ -129,14 +163,64 @@
       document.getElementById('pidVal').textContent = pid;
       document.getElementById('copyBtn').style.display = 'inline-block';
     }
+    if (name) {
+      document.getElementById('nameRow').style.display = 'flex';
+      document.getElementById('nameVal').textContent = name;
+    }
+    if (phone) {
+      document.getElementById('phoneRow').style.display = 'flex';
+      document.getElementById('phoneVal').textContent = phone;
+    }
+    if (address) {
+      document.getElementById('addressRow').style.display = 'flex';
+      document.getElementById('addressVal').textContent = address;
+    }
+    if (slot) {
+      document.getElementById('slotRow').style.display = 'flex';
+      document.getElementById('slotVal').textContent = slot;
+    }
+    if (gift) {
+      document.getElementById('giftRow').style.display = 'flex';
+      document.getElementById('giftVal').textContent = `"${gift}"`;
+    }
 
-    document.getElementById('dateVal').textContent = new Date().toLocaleString('en-IN', {
+    const formattedDate = new Date().toLocaleString('en-IN', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
       hour: '2-digit',
       minute: '2-digit',
     });
+    document.getElementById('dateVal').textContent = formattedDate;
+
+    function buildWhatsAppMessage() {
+      const lines = [
+        '🌸 *New Bloom & Co. Order*',
+        `• *Items:* ${item}`,
+        amount ? `• *Amount Paid:* ₹${amount}` : '',
+        pid ? `• *Payment ID:* ${pid}` : '',
+        name ? `• *Recipient:* ${name}` : '',
+        phone ? `• *Phone:* ${phone}` : '',
+        address ? `• *Address:* ${address}` : '',
+        slot ? `• *Slot:* ${slot}` : '',
+        gift ? `• *Gift Message:* "${gift}"` : '',
+        `• *Date:* ${formattedDate}`,
+      ].filter(Boolean);
+      return encodeURIComponent(lines.join('\n'));
+    }
+
+    fetch('/api/config')
+      .then((r) => r.json())
+      .then((cfg) => {
+        const waNum = (cfg.whatsappNumber || '').replace(/[^\d]/g, '');
+        const msg = buildWhatsAppMessage();
+        document.getElementById('waBtn').href = waNum
+          ? `https://wa.me/${waNum}?text=${msg}`
+          : `https://wa.me/?text=${msg}`;
+      })
+      .catch(() => {
+        document.getElementById('waBtn').href = `https://wa.me/?text=${buildWhatsAppMessage()}`;
+      });
 
     function copyPid() {
       if (!pid) return;
@@ -147,17 +231,16 @@
       });
     }
 
-    // Subtle celebration petals
-    const petals = ['🌸', '🌷', '✨', '🌼', '💐'];
-    for (let i = 0; i < 16; i++) {
+    const petals = ['🌸', '🌿', '✨', '🌼', '🍃'];
+    for (let i = 0; i < 14; i++) {
       const el = document.createElement('span');
       el.className = 'petal';
       el.textContent = petals[i % petals.length];
       el.style.left = `${Math.random() * 96}%`;
-      el.style.animationDuration = `${2.8 + Math.random() * 2.4}s`;
+      el.style.animationDuration = `${3 + Math.random() * 2.5}s`;
       el.style.animationDelay = `${Math.random() * 0.8}s`;
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 6000);
+      setTimeout(() => el.remove(), 6200);
     }
   </script>
 </body>

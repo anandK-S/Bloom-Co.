@@ -717,8 +717,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .prefill-box { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .prefill-box input {
+    .prefill-box { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .form-title { font-size: 11.5px; font-weight: 700; color: var(--sage-dark); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }
+    .prefill-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .prefill-box input,
+    .prefill-box select,
+    .prefill-box textarea {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid var(--sand);
@@ -726,9 +730,15 @@
       border-radius: 10px;
       font-size: 12.5px;
       font-family: inherit;
+      color: var(--ink);
       outline: none;
+      transition: border-color 0.2s;
     }
-    .prefill-box input:focus { border-color: var(--sage); }
+    .prefill-box textarea { resize: none; min-height: 54px; }
+    .prefill-box input:focus,
+    .prefill-box select:focus,
+    .prefill-box textarea:focus { border-color: var(--sage); }
+    .field-error { border-color: #c46a5a !important; background: #fff7f5 !important; }
     .drawer-foot { border-top: 1px solid var(--sand); padding-top: 14px; }
     .total-row { display: flex; justify-content: space-between; font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
     .secure-note { font-size: 11.5px; color: var(--muted); text-align: center; margin-top: 8px; }
@@ -964,8 +974,21 @@
       </div>
 
       <div class="prefill-box">
-        <input id="custPhone" type="tel" placeholder="Phone (optional)" maxlength="15" />
-        <input id="custEmail" type="email" placeholder="Email (optional)" />
+        <div class="form-title">Delivery Details</div>
+        <div class="prefill-row">
+          <input id="custName" type="text" placeholder="Full Name *" maxlength="80" />
+          <input id="custPhone" type="tel" placeholder="10-digit Phone *" maxlength="15" />
+        </div>
+        <textarea id="custAddress" placeholder="Full Delivery Address &amp; Pincode *" maxlength="220"></textarea>
+        <div class="prefill-row">
+          <select id="custSlot">
+            <option value="Today, Morning (9AM-1PM)">Morning (9AM–1PM)</option>
+            <option value="Today, Afternoon (1PM-5PM)" selected>Afternoon (1PM–5PM)</option>
+            <option value="Today, Evening (5PM-9PM)">Evening (5PM–9PM)</option>
+          </select>
+          <input id="custEmail" type="email" placeholder="Email (optional)" maxlength="100" />
+        </div>
+        <input id="custGiftNote" type="text" placeholder="Gift card message (optional)" maxlength="200" />
       </div>
     </div>
 
@@ -983,20 +1006,24 @@
 
   <script src="/pay-widget.js"></script>
   <script>
-    const PRODUCTS = [
-      { id: 'peonies', name: 'Blush Peony Bouquet', price: 899, category: 'bouquet', catLabel: 'Signature Bouquet', badge: 'Best Seller', rating: '4.9', reviews: 98, emoji: '🌸', img: 'https://i.pinimg.com/originals/15/ce/ae/15ceae678261c7fdcdd4670e8b7b92f0.jpg' },
-      { id: 'tulips', name: 'Pink Tulip Delight', price: 699, category: 'bouquet', catLabel: 'Fresh Bouquet', badge: '', rating: '4.8', reviews: 124, emoji: '🌷', img: 'https://images.stockcake.com/public/d/6/4/d6446c3d-5591-4fad-853f-86275f69d6e8_large/pink-tulips-bouquet-stockcake.jpg' },
-      { id: 'daisies', name: 'Sunshine Daisy Bunch', price: 499, category: 'bouquet', catLabel: 'Fresh Bouquet', badge: '', rating: '4.9', reviews: 76, emoji: '🌼', img: 'https://i.pinimg.com/736x/f8/00/2a/f8002af4836a777f7750caf6ddcc7aaf.jpg' },
-      { id: 'lilies', name: 'White Lily Elegance', price: 1099, category: 'luxury', catLabel: 'Luxury Collection', badge: 'Luxury', rating: '5.0', reviews: 64, emoji: '💐', img: 'https://tse1.mm.bing.net/th/id/OIP.4jbQpl67a83G1lST2Xx2vQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' },
-      { id: 'carnations', name: 'Velvet Carnation Box', price: 999, category: 'luxury', catLabel: 'Luxury Collection', badge: '', rating: '4.8', reviews: 89, emoji: '🌺', img: 'https://tse2.mm.bing.net/th/id/OIP.8WZmFxkYe0sPROc4T7uPdwHaHa?r=0&w=800&h=800&rs=1&pid=ImgDetMain&o=7&rm=3' },
-      { id: 'proteas', name: 'Royal Protea Arrangement', price: 1299, category: 'luxury', catLabel: 'Luxury Collection', badge: 'Limited', rating: '4.9', reviews: 52, emoji: '🌹', img: 'https://i.pinimg.com/736x/e1/04/0f/e1040fb4b01aad287273ee8eac7ae8f3.jpg' },
-      { id: 'chocolates', name: 'Artisan Truffle Box', price: 299, category: 'addon', catLabel: 'Gift Add-on', badge: 'Add-on', rating: '4.9', reviews: 142, emoji: '🍫', img: '/images/truffles.jpg' },
-      { id: 'note', name: 'Handwritten Wax-Seal Card', price: 149, category: 'addon', catLabel: 'Gift Add-on', badge: 'Popular', rating: '5.0', reviews: 210, emoji: '💌', img: '/images/wax-card.jpg' },
-      { id: 'ribbon', name: 'Custom Gift Ribbon Tag', price: 1, category: 'addon', catLabel: 'Gift Add-on', badge: '₹1 Add-on', rating: '4.9', reviews: 512, emoji: '🎀', img: '/images/ribbon-tag.jpg' },
-    ];
+    let PRODUCTS = [];
 
     const cartState = {};
     let activeCategory = 'all';
+
+    async function initStore() {
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.products)) {
+          PRODUCTS = data.products;
+        }
+      } catch (e) {
+        showToast('Could not load products. Please refresh.');
+      }
+      renderProducts();
+      renderCart();
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1148,10 +1175,42 @@
     }
 
     function checkoutCart() {
-      const items = Object.values(cartState);
-      const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-      if (total < 1) {
+      const cartEntries = Object.entries(cartState);
+      if (cartEntries.length === 0) {
         showToast('Please add at least one item to your cart.');
+        return;
+      }
+
+      const nameEl = document.getElementById('custName');
+      const phoneEl = document.getElementById('custPhone');
+      const addrEl = document.getElementById('custAddress');
+      const slotEl = document.getElementById('custSlot');
+      const emailEl = document.getElementById('custEmail');
+      const noteEl = document.getElementById('custGiftNote');
+
+      [nameEl, phoneEl, addrEl].forEach((el) => el.classList.remove('field-error'));
+
+      const name = nameEl.value.trim();
+      const phone = phoneEl.value.trim();
+      const address = addrEl.value.trim();
+      const digitsOnly = phone.replace(/\D/g, '');
+
+      if (name.length < 2) {
+        nameEl.classList.add('field-error');
+        nameEl.focus();
+        showToast('Please enter recipient full name.');
+        return;
+      }
+      if (digitsOnly.length < 10) {
+        phoneEl.classList.add('field-error');
+        phoneEl.focus();
+        showToast('Please enter a valid 10-digit phone number.');
+        return;
+      }
+      if (address.length < 8) {
+        addrEl.classList.add('field-error');
+        addrEl.focus();
+        showToast('Please enter your delivery address & pincode.');
         return;
       }
 
@@ -1160,17 +1219,33 @@
       btn.disabled = true;
       btn.textContent = 'Opening Secure Checkout...';
 
-      const summary = items.map((i) => `${i.name} x${i.qty}`).join(', ');
-      const customerPhone = document.getElementById('custPhone').value.trim();
-      const customerEmail = document.getElementById('custEmail').value.trim();
+      const items = cartEntries.map(([id, item]) => ({ id, qty: item.qty }));
+      const delivery = {
+        name,
+        phone,
+        address,
+        slot: slotEl.value,
+        giftNote: noteEl.value.trim(),
+      };
 
       UniversalPay.checkout({
-        amount: total,
-        itemName: summary,
-        customerPhone,
-        customerEmail,
+        items,
+        delivery,
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: emailEl.value.trim(),
         onSuccess: (data) => {
-          window.location.href = `/success.html?payment_id=${encodeURIComponent(data.paymentId)}&item=${encodeURIComponent(summary)}&amount=${encodeURIComponent(total)}`;
+          const qs = new URLSearchParams({
+            payment_id: data.paymentId,
+            item: data.summary || '',
+            amount: String(data.amountInRupees || ''),
+            name,
+            phone,
+            address,
+            slot: delivery.slot,
+            gift: delivery.giftNote,
+          });
+          window.location.href = `/success.html?${qs.toString()}`;
         },
         onError: (err) => {
           btn.disabled = false;
@@ -1201,8 +1276,7 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-    renderProducts();
-    renderCart();
+    initStore();
   </script>
 </body>
 </html>
