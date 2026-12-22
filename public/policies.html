@@ -3,30 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Policies &amp; Contact</title>
+  <title>Policies &amp; Support — Bloom &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.65; color: #1E293B; }
-    h1 { font-size: 24px; margin-bottom: 6px; }
-    h2 { font-size: 18px; margin-top: 26px; color: #0F172A; }
-    a { color: #2563EB; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #fffaf8; color: #1e3a2f; line-height: 1.7; }
+    header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); padding: 14px 6%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1e5e7; position: sticky; top: 0; }
+    .logo { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; color: #1e3a2f; text-decoration: none; }
+    .logo span { color: #c9627e; }
+    .back-link { text-decoration: none; color: #1e3a2f; font-size: 13px; font-weight: 600; padding: 8px 16px; border-radius: 999px; background: #fff0f3; border: 1px solid #f2ced6; }
+    main { max-width: 780px; margin: 40px auto 64px; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #f1e5e7; border-radius: 20px; padding: 34px 30px; box-shadow: 0 12px 30px rgba(30,58,47,0.05); }
+    .eyebrow { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; color: #c9627e; margin-bottom: 8px; }
+    h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 32px; margin-bottom: 6px; color: #1e3a2f; }
+    .updated { font-size: 13px; color: #64748b; margin-bottom: 26px; }
+    section { padding: 18px 0; border-top: 1px solid #f5ecee; }
+    h2 { font-size: 16px; font-weight: 700; color: #1e3a2f; margin-bottom: 6px; }
+    p { font-size: 14px; color: #475569; }
+    footer { text-align: center; padding: 26px 20px; background: #1e3a2f; color: #e2e8f0; font-size: 13px; }
+    footer a { color: #f6c2d0; text-decoration: none; }
+    @media (max-width: 640px) {
+      .card { padding: 24px 18px; }
+      h1 { font-size: 26px; }
+    }
   </style>
 </head>
 <body>
-  <h1 id="brandHeader">Bloom &amp; Co. — Policies</h1>
-  <p>Last updated: December 2026</p>
+  <header>
+    <a class="logo" href="/">Bloom <span>&amp; Co.</span></a>
+    <a class="back-link" href="/">← Back to Store</a>
+  </header>
 
-  <h2>1. About Us</h2>
-  <p>Bloom &amp; Co. provides fresh handcrafted flower bouquets and gift add-ons with same-day delivery.</p>
+  <main>
+    <div class="card">
+      <div class="eyebrow">Store Information</div>
+      <h1>Policies &amp; Customer Care</h1>
+      <p class="updated">Last updated: December 2026</p>
 
-  <h2>2. Privacy Policy</h2>
-  <p>We collect only the information needed to deliver your order and provide support. Payments are processed securely through RBI-compliant payment partners; we never store your card or UPI PIN details.</p>
+      <section>
+        <h2>1. About Us</h2>
+        <p>Bloom &amp; Co. crafts fresh flower bouquets and curated gift add-ons with reliable same-day delivery and verified online checkout.</p>
+      </section>
 
-  <h2>3. Terms &amp; Conditions</h2>
-  <p>Orders are prepared fresh on the day of delivery. Delivery timings may vary slightly based on location and weather.</p>
+      <section>
+        <h2>2. Privacy Policy</h2>
+        <p>We collect only the details necessary to fulfill your order and provide delivery updates. All online payments are securely processed via Razorpay (RBI-compliant payment aggregator); we never store your card details or UPI PIN.</p>
+      </section>
 
-  <h2>4. Refund &amp; Cancellation Policy</h2>
-  <p>If your bouquet arrives damaged or is undelivered, please contact us within 24 hours with your Payment ID for a replacement or full refund.</p>
+      <section>
+        <h2>3. Terms &amp; Shipping</h2>
+        <p>All bouquets are hand-arranged fresh on the day of delivery. Seasonal blooms may occasionally be substituted with equal or higher-value stems while maintaining the signature style and color palette.</p>
+      </section>
 
-  <p><a href="/">← Back to Bloom &amp; Co.</a></p>
+      <section>
+        <h2>4. Refund &amp; Cancellation Policy</h2>
+        <p>Orders can be cancelled prior to bouquet preparation. If your order arrives damaged or is not delivered, please reach out within 24 hours with your Payment ID for a replacement or refund (processed to the original payment method within 5–7 working days).</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Bloom &amp; Co. &bull; Secure payments powered by Razorpay &bull; <a href="/">Shop Bouquets</a>
+  </footer>
 </body>
 </html>

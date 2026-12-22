@@ -1,0 +1,14 @@
+name: Keep Render Awake
+
+on:
+  schedule:
+    # Pings Render every 10 minutes to reduce free-tier sleep
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Bloom & Co. health endpoint
+        run: curl -fsS --max-time 30 https://bloom-and-co-store.onrender.com/api/health

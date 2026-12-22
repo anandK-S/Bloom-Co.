@@ -93,7 +93,11 @@ function serveStaticFile(reqPath, res) {
   }
 
   const ext = path.extname(fullPath);
-  res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
+  const headers = { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' };
+  if (safePath.startsWith('/images/')) {
+    headers['Cache-Control'] = 'public, max-age=86400';
+  }
+  res.writeHead(200, headers);
   fs.createReadStream(fullPath).pipe(res);
 }
 
@@ -113,7 +117,12 @@ function createServer() {
     }
 
     if (req.method === 'GET' && urlPath === '/api/health') {
-      sendJson(res, 200, { ok: true, mode: cfg.mode }, cfg.allowedOrigin);
+      sendJson(
+        res,
+        200,
+        { ok: true, mode: cfg.mode, uptimeSec: Math.floor(process.uptime()) },
+        cfg.allowedOrigin
+      );
       return;
     }
 
@@ -242,8 +251,11 @@ function createServer() {
 if (require.main === module) {
   const cfg = getConfig();
   const server = createServer();
-  server.listen(cfg.port, () => {
-    console.log(`Universal Payment Kit running at http://localhost:${cfg.port} [mode: ${cfg.mode}]`);
+  server.listen(cfg.port, '0.0.0.0', () => {
+    console.log(`Bloom & Co. server running on http://0.0.0.0:${cfg.port} [mode: ${cfg.mode}]`);
+  });
+  process.on('SIGTERM', () => {
+    server.close(() => process.exit(0));
   });
 }
 

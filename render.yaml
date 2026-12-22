@@ -5,13 +5,14 @@ services:
     plan: free
     buildCommand: ""
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: BRAND_NAME
         value: Bloom & Co.
       - key: BRAND_DESCRIPTION
         value: Fresh Handcrafted Bouquets
       - key: THEME_COLOR
-        value: "#d66b86"
+        value: "#1e3a2f"
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET
