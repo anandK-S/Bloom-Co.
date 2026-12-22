@@ -3,37 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Payment Successful</title>
+  <title>Order Confirmed — Bloom &amp; Co.</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #F0FDF4; color: #14532D; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; }
-    .box { background: #fff; border: 1px solid #BBF7D0; border-radius: 16px; max-width: 420px; width: 100%; padding: 28px; text-align: center; box-shadow: 0 12px 28px rgba(22, 101, 52, 0.08); }
-    .check { width: 54px; height: 54px; border-radius: 50%; background: #16A34A; color: #fff; font-size: 28px; line-height: 54px; margin: 0 auto 14px; font-weight: 700; }
-    h1 { margin: 0 0 8px; font-size: 22px; }
-    p { margin: 0 0 16px; color: #334155; font-size: 14px; }
-    .meta { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px; font-size: 13px; color: #334155; margin-bottom: 18px; word-break: break-all; }
-    a { display: inline-block; background: #0F172A; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    body { margin: 0; background: linear-gradient(135deg, #fff5f7 0%, #f0fdf4 100%); color: #1e293b; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 20px; overflow-x: hidden; position: relative; }
+
+    /* Subtle Falling Petals */
+    .petal { position: fixed; top: -20px; font-size: 18px; opacity: 0.85; pointer-events: none; animation: fall linear forwards; z-index: 1; }
+    @keyframes fall {
+      to { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card { position: relative; z-index: 2; background: #fff; border: 1px solid #f2e4e4; border-radius: 22px; max-width: 460px; width: 100%; padding: 32px 26px; box-shadow: 0 20px 50px rgba(37, 69, 54, 0.1); text-align: center; animation: cardUp .45s cubic-bezier(.2,.8,.2,1); }
+    @keyframes cardUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .brand { font-family: Georgia, serif; font-size: 20px; font-weight: bold; color: #254536; margin-bottom: 18px; }
+    .brand span { color: #d66b86; }
+
+    .check-wrap { width: 68px; height: 68px; border-radius: 50%; background: #dcfce7; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; animation: popCheck .5s cubic-bezier(.34,1.56,.64,1); }
+    .check-circle { width: 48px; height: 48px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 26px; line-height: 48px; font-weight: 800; }
+    @keyframes popCheck {
+      0% { transform: scale(0.3); opacity: 0; }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .status-pill { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #254536; font-family: Georgia, serif; }
+    .subtitle { margin: 0 0 22px; color: #64748b; font-size: 14px; line-height: 1.5; }
+
+    .receipt { background: #fffaf8; border: 1px dashed #e2c9cf; border-radius: 14px; padding: 16px; text-align: left; margin-bottom: 22px; font-size: 13px; }
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 8px 0; border-bottom: 1px solid #f5eaec; }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row:first-child { padding-top: 0; }
+    .label { color: #64748b; flex-shrink: 0; }
+    .val { color: #0f172a; font-weight: 600; text-align: right; word-break: break-all; }
+    .copy-btn { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 11px; padding: 2px 7px; margin-left: 6px; cursor: pointer; color: #254536; font-weight: 600; }
+    .copy-btn:hover { background: #f1f5f9; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { flex: 1; min-width: 140px; padding: 12px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: transform .15s ease, background .2s ease; text-align: center; }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: #254536; color: #fff; }
+    .btn-primary:hover { background: #d66b86; }
+    .btn-outline { background: #fff; color: #254536; border: 1px solid #d1d5db; }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .note { margin-top: 16px; font-size: 12px; color: #64748b; }
+    .note a { color: #d66b86; text-decoration: none; font-weight: 600; }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .petal, .actions, .copy-btn, .note { display: none !important; }
+      .card { box-shadow: none; border: 1px solid #ddd; }
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="check">✓</div>
-    <h1>Payment Successful!</h1>
-    <p>Thank you for your purchase. Your order has been confirmed.</p>
-    <div class="meta" id="orderMeta">Status: Confirmed</div>
-    <a id="backBtn" href="/">Back to Store</a>
+  <div class="card">
+    <div class="brand">Bloom <span>&amp; Co.</span></div>
+
+    <div class="check-wrap">
+      <div class="check-circle">✓</div>
+    </div>
+
+    <div class="status-pill">Payment Verified</div>
+    <h1>Order Confirmed!</h1>
+    <p class="subtitle">Thank you for shopping with Bloom &amp; Co. Your order is being lovingly prepared for delivery.</p>
+
+    <div class="receipt">
+      <div class="row">
+        <span class="label">Order Items</span>
+        <span class="val" id="itemVal">Boutique Order</span>
+      </div>
+      <div class="row" id="amountRow" style="display:none;">
+        <span class="label">Amount Paid</span>
+        <span class="val" id="amountVal">₹0</span>
+      </div>
+      <div class="row">
+        <span class="label">Payment ID</span>
+        <span class="val">
+          <span id="pidVal">—</span>
+          <button class="copy-btn" id="copyBtn" onclick="copyPid()" style="display:none;">Copy</button>
+        </span>
+      </div>
+      <div class="row">
+        <span class="label">Date &amp; Time</span>
+        <span class="val" id="dateVal">—</span>
+      </div>
+      <div class="row">
+        <span class="label">Estimated Delivery</span>
+        <span class="val">Same-Day Delivery 🚚</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-outline" onclick="window.print()">Print Receipt</button>
+      <a class="btn btn-primary" id="backBtn" href="/">Back to Store →</a>
+    </div>
+
+    <p class="note">Need help? View our <a href="/policies.html">Privacy &amp; Refund Policy</a>.</p>
   </div>
+
   <script>
     const params = new URLSearchParams(window.location.search);
     const pid = params.get('payment_id');
     const item = params.get('item');
+    const amount = params.get('amount');
     const back = params.get('back');
+
     if (back && back.startsWith('/')) {
       document.getElementById('backBtn').href = back;
     }
-    if (pid || item) {
-      document.getElementById('orderMeta').textContent =
-        `${item ? 'Item: ' + item + ' | ' : ''}${pid ? 'Payment ID: ' + pid : ''}`;
+    if (item) {
+      document.getElementById('itemVal').textContent = item;
+    }
+    if (amount) {
+      document.getElementById('amountRow').style.display = 'flex';
+      document.getElementById('amountVal').textContent = `₹${amount}.00`;
+    }
+    if (pid) {
+      document.getElementById('pidVal').textContent = pid;
+      document.getElementById('copyBtn').style.display = 'inline-block';
+    }
+
+    document.getElementById('dateVal').textContent = new Date().toLocaleString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
+    function copyPid() {
+      if (!pid) return;
+      navigator.clipboard.writeText(pid).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      });
+    }
+
+    // Subtle celebration petals
+    const petals = ['🌸', '🌷', '✨', '🌼', '💐'];
+    for (let i = 0; i < 16; i++) {
+      const el = document.createElement('span');
+      el.className = 'petal';
+      el.textContent = petals[i % petals.length];
+      el.style.left = `${Math.random() * 96}%`;
+      el.style.animationDuration = `${2.8 + Math.random() * 2.4}s`;
+      el.style.animationDelay = `${Math.random() * 0.8}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 6000);
     }
   </script>
 </body>

@@ -357,7 +357,7 @@
       amount: total,
       itemName: summary,
       onSuccess: (data) => {
-        window.location.href = `/success.html?payment_id=${encodeURIComponent(data.paymentId)}&item=${encodeURIComponent(summary)}`;
+        window.location.href = `/success.html?payment_id=${encodeURIComponent(data.paymentId)}&item=${encodeURIComponent(summary)}&amount=${encodeURIComponent(total)}`;
       },
       onError: (err) => alert('Payment error: ' + err.message),
     });
