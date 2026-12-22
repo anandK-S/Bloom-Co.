@@ -12,7 +12,7 @@ services:
       - key: BRAND_DESCRIPTION
         value: Fresh Handcrafted Bouquets
       - key: THEME_COLOR
-        value: "#1e3a2f"
+        value: "#5c715e"
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET

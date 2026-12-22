@@ -126,7 +126,7 @@
             contact: customerPhone,
           },
           theme: {
-            color: orderData.themeColor || '#254536',
+            color: orderData.themeColor || '#5c715e',
           },
           handler: (response) => {
             verifyAndFinish(response).catch((e) => onError && onError(e));
