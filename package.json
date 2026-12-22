@@ -1,0 +1,12 @@
+{
+  "name": "universal-payment-kit",
+  "version": "1.0.0",
+  "description": "Zero-dependency Payment Gateway API & Embeddable Checkout Widget (Razorpay) for Websites and Mobile Apps",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/payment.test.js"
+  },
+  "keywords": ["payments", "razorpay", "upi", "checkout", "api"],
+  "license": "MIT"
+}

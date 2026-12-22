@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom &amp; Co. | Flower Boutique</title>
+<style>
+  *{ margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+  body{ font-family:Georgia,serif; background:#fffaf8; color:#254536; }
+
+  header{ background:#fff; padding:16px 7%; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(0,0,0,0.06); }
+  .logo{ font-size:25px; font-weight:bold; color:#254536; }
+  .logo span{ color:#d66b86; }
+  nav a{ text-decoration:none; color:#254536; margin:0 12px; font-family:Arial,sans-serif; font-size:13px; }
+  nav a:hover{ color:#d66b86; }
+  .nav-icons{ font-size:15px; font-family:Arial,sans-serif; cursor:pointer; background:#fff0f3; border:1px solid #f4c6d1; padding:8px 16px; border-radius:999px; font-weight:bold; color:#254536; transition:transform .2s ease, background .2s ease; }
+  .nav-icons:hover{ background:#fde2e8; }
+  .nav-icons.bump{ transform:scale(1.18); background:#fbcfe8; }
+
+  .hero{ min-height:420px; display:flex; align-items:center; padding:56px 8%; background:linear-gradient(110deg,#fff0f1 20%,#fde4ea 100%); }
+  .hero-content{ max-width:540px; }
+  .small-title{ color:#cf718a; letter-spacing:4px; font-size:11px; font-family:Arial,sans-serif; font-weight:bold; }
+  .hero h1{ font-size:48px; line-height:1.1; margin:16px 0; color:#234333; }
+  .hero p{ font-family:Arial,sans-serif; font-size:14px; line-height:1.8; color:#555; margin-bottom:25px; }
+  .btn{ display:inline-block; background:#d86c89; color:white; padding:14px 28px; border-radius:30px; text-decoration:none; font-family:Arial,sans-serif; font-size:13px; transition:.2s; border:none; cursor:pointer; font-weight:bold; }
+  .btn:hover{ background:#254536; transform:translateY(-2px); }
+  .features{ display:flex; gap:30px; margin-top:32px; font-family:Arial,sans-serif; font-size:12px; }
+
+  .products-section{ padding:60px 7%; background:#fff; }
+  .section-head{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:28px; }
+  .section-head h2{ font-size:34px; margin-top:8px; }
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; font-family:Arial,sans-serif; }
+  .filter-btn{ background:#fffaf8; border:1px solid #ead8d8; color:#254536; padding:8px 16px; border-radius:999px; font-size:13px; cursor:pointer; font-weight:600; transition:.2s; }
+  .filter-btn.active, .filter-btn:hover{ background:#254536; color:#fff; border-color:#254536; }
+
+  .products{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:22px; }
+  .product-card{ background:#fffaf8; border:1px solid #f2e4e4; border-radius:16px; padding:16px; position:relative; text-align:center; transition:transform .22s ease, box-shadow .22s ease; display:flex; flex-direction:column; justify-content:space-between; }
+  .product-card:hover{ box-shadow:0 14px 28px rgba(0,0,0,0.08); transform:translateY(-4px); }
+  .wishlist{ position:absolute; top:24px; right:24px; background:rgba(255,255,255,0.92); border:1px solid #eee; width:34px; height:34px; border-radius:50%; cursor:pointer; font-size:16px; color:#d86c89; z-index:2; }
+  .img-wrap{ height:190px; border-radius:12px; overflow:hidden; margin-bottom:14px; background:linear-gradient(135deg,#ffe4e6,#fbcfe8); display:flex; align-items:center; justify-content:center; font-size:52px; }
+  .img-wrap img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
+  .product-card:hover .img-wrap img{ transform:scale(1.06); }
+  .product-card h3{ font-size:18px; margin-bottom:6px; }
+  .price{ font-family:Arial,sans-serif; font-weight:bold; color:#d86c89; font-size:16px; margin-bottom:6px; }
+  .rating{ font-size:12px; color:#f59e0b; margin-bottom:14px; font-family:Arial,sans-serif; }
+
+  .cart-btn{ width:100%; background:#254536; color:#fff; border:none; padding:12px; border-radius:24px; cursor:pointer; font-family:Arial,sans-serif; font-size:13px; font-weight:bold; transition:transform .15s ease, background .2s ease; }
+  .cart-btn:hover{ background:#d86c89; }
+  .cart-btn:active{ transform:scale(0.95); }
+  .cart-btn.added{ background:#16a34a; animation:popIn .3s ease; }
+  @keyframes popIn {
+    0% { transform:scale(0.95); }
+    50% { transform:scale(1.05); }
+    100% { transform:scale(1); }
+  }
+
+  .fly-dot{ position:fixed; z-index:2000; font-size:22px; pointer-events:none; transition:transform .65s cubic-bezier(.2,.8,.2,1), opacity .65s ease; }
+
+  .drawer-backdrop{ position:fixed; inset:0; background:rgba(0,0,0,0.45); display:none; z-index:999; }
+  .drawer-backdrop.open{ display:block; }
+  .drawer{ position:fixed; top:0; right:0; width:370px; max-width:92vw; height:100vh; background:#fff; z-index:1000; padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:-8px 0 30px rgba(0,0,0,0.15); transform:translateX(100%); transition:transform .25s ease; font-family:Arial,sans-serif; }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{ display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #eee; padding-bottom:12px; }
+  .drawer-items{ flex:1; overflow-y:auto; padding:14px 0; }
+  .cart-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #f3f4f6; font-size:14px; }
+  .qty-controls button{ width:26px; height:26px; border:1px solid #ddd; background:#f9fafb; border-radius:6px; cursor:pointer; font-weight:bold; }
+  .drawer-foot{ border-top:1px solid #eee; padding-top:14px; }
+  .total-row{ display:flex; justify-content:space-between; font-size:17px; font-weight:bold; margin-bottom:12px; }
+
+  footer{ background:#254536; color:#fff; padding:36px 7%; text-align:center; font-family:Arial,sans-serif; font-size:13px; }
+  footer a{ color:#f3b6c7; text-decoration:none; margin:0 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Bloom <span>&amp; Co.</span></div>
+  <nav>
+    <a href="#shop">Shop</a>
+    <a href="/policies.html">Policies</a>
+  </nav>
+  <button id="cartTrigger" class="nav-icons" onclick="toggleCart(true)">🛒 Cart (<span id="cart-count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="small-title">FRESH HANDCRAFTED BOUQUETS</div>
+    <h1>Flowers That Speak From The Heart</h1>
+    <p>Same-day fresh flower delivery with instant UPI &amp; Card checkout.</p>
+    <a href="#shop" class="btn">Shop Bouquets →</a>
+    <div class="features">
+      <div>🌿 100% Fresh</div>
+      <div>🛡 Secure Checkout</div>
+      <div>🚚 Same-Day Delivery</div>
+    </div>
+  </div>
+</section>
+
+<section class="products-section" id="shop">
+  <div class="section-head">
+    <div>
+      <div class="small-title">BEST SELLERS &amp; GIFTS</div>
+      <h2>Our Most Loved Bouquets</h2>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterItems('all', this)">All</button>
+      <button class="filter-btn" onclick="filterItems('bouquet', this)">Bouquets</button>
+      <button class="filter-btn" onclick="filterItems('luxury', this)">Luxury</button>
+      <button class="filter-btn" onclick="filterItems('addon', this)">Gift Add-ons</button>
+    </div>
+  </div>
+
+  <div id="productsGrid" class="products"></div>
+</section>
+
+<footer>
+  <div>Bloom &amp; Co. 🌷 | © 2026 | <a href="/policies.html">Privacy &amp; Refund Policy</a></div>
+</footer>
+
+<div id="backdrop" class="drawer-backdrop" onclick="toggleCart(false)"></div>
+<aside id="cartDrawer" class="drawer">
+  <div>
+    <div class="drawer-head">
+      <h3>Your Bouquet Cart</h3>
+      <button onclick="toggleCart(false)" style="border:none;background:none;font-size:20px;cursor:pointer;">×</button>
+    </div>
+    <div id="cartItems" class="drawer-items"></div>
+  </div>
+  <div class="drawer-foot">
+    <div class="total-row">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="btn" style="width:100%;" onclick="checkoutCart()">Proceed to Pay</button>
+  </div>
+</aside>
+
+<script src="/pay-widget.js"></script>
+<script>
+  const PRODUCTS = [
+    { id: 'peonies', name: 'Blush Peony Bouquet', price: 899, category: 'bouquet', rating: '(98)', emoji: '🌸', img: 'https://i.pinimg.com/originals/15/ce/ae/15ceae678261c7fdcdd4670e8b7b92f0.jpg' },
+    { id: 'tulips', name: 'Pink Tulip Delight', price: 699, category: 'bouquet', rating: '(124)', emoji: '🌷', img: 'https://images.stockcake.com/public/d/6/4/d6446c3d-5591-4fad-853f-86275f69d6e8_large/pink-tulips-bouquet-stockcake.jpg' },
+    { id: 'daisies', name: 'Sunshine Daisy Bunch', price: 499, category: 'bouquet', rating: '(76)', emoji: '🌼', img: 'https://i.pinimg.com/736x/f8/00/2a/f8002af4836a777f7750caf6ddcc7aaf.jpg' },
+    { id: 'lilies', name: 'White Lily Elegance', price: 1099, category: 'luxury', rating: '(64)', emoji: '💐', img: 'https://tse1.mm.bing.net/th/id/OIP.4jbQpl67a83G1lST2Xx2vQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' },
+    { id: 'carnations', name: 'Velvet Carnation Box', price: 999, category: 'luxury', rating: '(89)', emoji: '🌺', img: 'https://tse2.mm.bing.net/th/id/OIP.8WZmFxkYe0sPROc4T7uPdwHaHa?r=0&w=800&h=800&rs=1&pid=ImgDetMain&o=7&rm=3' },
+    { id: 'proteas', name: 'Royal Protea Arrangement', price: 1299, category: 'luxury', rating: '(52)', emoji: '🌹', img: 'https://i.pinimg.com/736x/e1/04/0f/e1040fb4b01aad287273ee8eac7ae8f3.jpg' },
+    { id: 'chocolates', name: 'Artisan Truffle Box', price: 299, category: 'addon', rating: '(142)', emoji: '🍫', img: '' },
+    { id: 'note', name: 'Handwritten Wax-Seal Card', price: 149, category: 'addon', rating: '(210)', emoji: '💌', img: '' }
+  ];
+
+  const cartState = {};
+  let activeCategory = 'all';
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    const list = activeCategory === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === activeCategory);
+    grid.innerHTML = list.map((p) => `
+      <div class="product-card">
+        <button class="wishlist" onclick="wish(this)">♡</button>
+        <div class="img-wrap">
+          ${p.img
+            ? `<img src="${p.img}" alt="${p.name}" onerror="this.remove();">`
+            : `<span>${p.emoji}</span>`}
+        </div>
+        <div>
+          <h3>${p.name}</h3>
+          <div class="price">₹${p.price}.00</div>
+          <div class="rating">★★★★★ <span style="color:#777">${p.rating}</span></div>
+          <button class="cart-btn" onclick="addToCart('${p.id}', this)">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterItems(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts();
+  }
+
+  function animateFlyToCart(sourceBtn, emoji) {
+    const cartBtn = document.getElementById('cartTrigger');
+    const srcRect = sourceBtn.getBoundingClientRect();
+    const dstRect = cartBtn.getBoundingClientRect();
+
+    const flyer = document.createElement('div');
+    flyer.className = 'fly-dot';
+    flyer.textContent = emoji || '🌸';
+    flyer.style.left = `${srcRect.left + srcRect.width / 2}px`;
+    flyer.style.top = `${srcRect.top}px`;
+    document.body.appendChild(flyer);
+
+    requestAnimationFrame(() => {
+      const dx = dstRect.left + dstRect.width / 2 - (srcRect.left + srcRect.width / 2);
+      const dy = dstRect.top + dstRect.height / 2 - srcRect.top;
+      flyer.style.transform = `translate(${dx}px, ${dy}px) scale(0.4)`;
+      flyer.style.opacity = '0.2';
+    });
+
+    setTimeout(() => {
+      flyer.remove();
+      cartBtn.classList.add('bump');
+      setTimeout(() => cartBtn.classList.remove('bump'), 250);
+    }, 650);
+  }
+
+  function addToCart(id, btnEl) {
+    const product = PRODUCTS.find((p) => p.id === id);
+    if (!product) return;
+
+    if (!cartState[id]) cartState[id] = { name: product.name, price: product.price, qty: 0 };
+    cartState[id].qty += 1;
+    renderCart();
+
+    if (btnEl) {
+      animateFlyToCart(btnEl, product.emoji);
+      const originalText = btnEl.textContent;
+      btnEl.classList.add('added');
+      btnEl.textContent = '✓ Added!';
+      setTimeout(() => {
+        btnEl.classList.remove('added');
+        btnEl.textContent = originalText;
+      }, 900);
+    }
+  }
+
+  function changeQty(id, delta) {
+    if (!cartState[id]) return;
+    cartState[id].qty += delta;
+    if (cartState[id].qty <= 0) delete cartState[id];
+    renderCart();
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cartItems');
+    const items = Object.entries(cartState);
+    let totalCount = 0;
+    let totalAmount = 0;
+
+    if (items.length === 0) {
+      container.innerHTML = '<p style="color:#666;font-size:14px;margin-top:20px;">Your cart is empty. Add a bouquet or gift!</p>';
+    } else {
+      container.innerHTML = items.map(([id, item]) => {
+        totalCount += item.qty;
+        totalAmount += item.price * item.qty;
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong><br>
+              <small style="color:#666;">₹${item.price} each</small>
+            </div>
+            <div class="qty-controls" style="display:flex;align-items:center;gap:8px;">
+              <button onclick="changeQty('${id}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button onclick="changeQty('${id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('cart-count').innerText = totalCount;
+    document.getElementById('cartTotal').innerText = `₹${totalAmount}`;
+  }
+
+  function toggleCart(open) {
+    document.getElementById('backdrop').classList.toggle('open', open);
+    document.getElementById('cartDrawer').classList.toggle('open', open);
+  }
+
+  function checkoutCart() {
+    const items = Object.values(cartState);
+    const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+    if (total < 1) {
+      alert('Please add at least one item to your cart.');
+      return;
+    }
+
+    const summary = items.map((i) => `${i.name} x${i.qty}`).join(', ');
+    UniversalPay.checkout({
+      amount: total,
+      itemName: summary,
+      onSuccess: (data) => {
+        window.location.href = `/success.html?payment_id=${encodeURIComponent(data.paymentId)}&item=${encodeURIComponent(summary)}`;
+      },
+      onError: (err) => alert('Payment error: ' + err.message),
+    });
+  }
+
+  function wish(button) {
+    button.classList.toggle('active');
+    button.innerHTML = button.classList.contains('active') ? '♥' : '♡';
+  }
+
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
