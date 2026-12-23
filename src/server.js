@@ -9,6 +9,7 @@ const {
 } = require('./razorpay');
 const {
   CATALOG,
+  getFullCatalogPayload,
   calculateCartTotal,
   sanitizeDeliveryNotes,
 } = require('./catalog');
@@ -134,6 +135,11 @@ function createServer() {
 
     if (req.method === 'GET' && urlPath === '/api/products') {
       sendJson(res, 200, { success: true, products: CATALOG }, cfg.allowedOrigin);
+      return;
+    }
+
+    if (req.method === 'GET' && urlPath === '/api/catalog') {
+      sendJson(res, 200, { success: true, ...getFullCatalogPayload() }, cfg.allowedOrigin);
       return;
     }
 

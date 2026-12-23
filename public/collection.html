@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flower Collection — Bloom &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared.css" />
+  <style>
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 6% 52px; }
+    .crumbs { font-size: 12.5px; color: var(--muted); margin-bottom: 22px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .crumbs a { color: var(--sage-dark); text-decoration: none; font-weight: 600; }
+
+    .layout { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 42px; align-items: start; }
+    .photo-card {
+      position: sticky;
+      top: 88px;
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(47, 51, 46, 0.06);
+    }
+    .photo-frame {
+      aspect-ratio: 1/1.05;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--clay-soft);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      transition: box-shadow 0.35s ease;
+    }
+    .photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .photo-frame:hover img { transform: scale(1.04); }
+    .swatch-overlay {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--sand);
+      padding: 7px 12px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); display: inline-block; }
+
+    .care-card {
+      margin-top: 14px;
+      background: var(--sage-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #455747;
+      line-height: 1.55;
+    }
+
+    .info h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 3.6vw, 42px); font-weight: 600; margin-bottom: 8px; }
+    .sub { font-size: 14.5px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    .live-price { font-size: 28px; font-weight: 800; color: var(--ink); margin-bottom: 22px; display: flex; align-items: baseline; gap: 10px; }
+    .live-price small { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    .opt-group { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #ede6dc; }
+    .opt-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--sage-dark); margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .opt-label span { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; }
+
+    /* Color Swatches */
+    .color-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .color-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1.5px solid var(--sand);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .color-btn.active { border-color: var(--sage); background: var(--sage-soft); box-shadow: 0 4px 12px rgba(92,113,94,0.14); }
+
+    /* Size & Design Cards */
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .choice-card {
+      background: var(--white);
+      border: 1.5px solid var(--sand);
+      border-radius: 14px;
+      padding: 12px 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .choice-card:hover { border-color: #c5d0c4; }
+    .choice-card.active { border-color: var(--sage); background: var(--sage-soft); box-shadow: 0 6px 14px rgba(92,113,94,0.12); }
+    .choice-card strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+    .choice-card small { font-size: 11.5px; color: var(--muted); display: block; }
+    .choice-price { font-size: 12px; font-weight: 700; color: var(--sage-dark); margin-top: 5px; display: block; }
+
+    /* Wrapping Swatches */
+    .wrap-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wrap-btn {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--white);
+      border: 1.5px solid var(--sand);
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+    .wrap-btn.active { border-color: var(--sage); background: var(--sage-soft); }
+    .wrap-square { width: 22px; height: 22px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* Extras Chips */
+    .extras-grid { display: flex; flex-wrap: wrap; gap: 9px; }
+    .extra-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--white);
+      border: 1.5px solid var(--sand);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .extra-chip.active { border-color: var(--sage); background: var(--sage-soft); color: var(--sage-dark); }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    .cta-row .btn { flex: 1; min-width: 190px; }
+
+    /* Other Flowers Strip */
+    .other-wrap { margin-top: 64px; padding-top: 34px; border-top: 1px solid var(--sand); }
+    .other-wrap h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; margin-bottom: 18px; }
+    .other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+    .other-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .other-tile:hover { transform: translateY(-2px); border-color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 26px; }
+      .photo-card { position: static; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 20px 4% 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="siteHeader"></div>
+
+  <main class="wrap">
+    <nav class="crumbs">
+      <a href="/">Home</a> <span>/</span>
+      <a href="/#collections">Flowers</a> <span>/</span>
+      <span id="crumbName">Collection</span>
+    </nav>
+
+    <div class="layout">
+      <div class="photo-card">
+        <div class="photo-frame" id="photoFrame">
+          <img id="flowerImg" src="" alt="" />
+          <div class="swatch-overlay" id="overlayTag">
+            <span class="dot" id="overlayDot" style="background:#5c715e"></span>
+            <span id="overlayText">Hand-Tied Rustic</span>
+          </div>
+        </div>
+        <div class="care-card" id="careTip"></div>
+      </div>
+
+      <div class="info">
+        <div class="eyebrow" id="catEyebrow">Collection</div>
+        <h1 id="flowerTitle">Loading...</h1>
+        <p class="sub" id="flowerSub"></p>
+
+        <div class="live-price">
+          <span id="totalPrice">₹0</span>
+          <small id="ratingText"></small>
+        </div>
+
+        <!-- Rose Colour Options (shown for Roses) -->
+        <div class="opt-group" id="colorGroup" style="display:none;">
+          <div class="opt-label">Choose Rose Colour <span id="selectedColorName"></span></div>
+          <div class="color-row" id="colorRow"></div>
+        </div>
+
+        <!-- Sunflower Size Options (shown for Sunflowers) -->
+        <div class="opt-group" id="sizeGroup" style="display:none;">
+          <div class="opt-label">Choose Bouquet Size <span id="selectedSizeName"></span></div>
+          <div class="choice-grid" id="sizeGrid"></div>
+        </div>
+
+        <!-- Bouquet Design Options -->
+        <div class="opt-group">
+          <div class="opt-label">Bouquet Design <span id="selectedDesignName"></span></div>
+          <div class="choice-grid" id="designGrid"></div>
+        </div>
+
+        <!-- Wrapping Paper Selection -->
+        <div class="opt-group">
+          <div class="opt-label">Wrapping Paper <span id="selectedWrapName"></span></div>
+          <div class="wrap-grid" id="wrapGrid"></div>
+        </div>
+
+        <!-- Extra Flowers & Leaves -->
+        <div class="opt-group">
+          <div class="opt-label">Extra Flowers &amp; Leaves <span>Optional</span></div>
+          <div class="extras-grid" id="extrasGrid"></div>
+        </div>
+
+        <div class="cta-row">
+          <button id="addBtn" class="btn cart-btn" onclick="addSelectedToCart(this)">Add to Cart — ₹0</button>
+          <a href="/builder.html" class="btn btn-soft">Create Custom Mix ✨</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="other-wrap">
+      <h2>Explore Other Flower Collections</h2>
+      <div id="otherGrid" class="other-grid"></div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/pay-widget.js"></script>
+  <script src="/store-app.js"></script>
+  <script>
+    let catalog = null;
+    let flower = null;
+    const state = {
+      color: 'red',
+      size: 'classic',
+      design: 'hand-tied',
+      wrap: 'kraft-linen',
+      extras: [],
+    };
+
+    function computePrice() {
+      const opts = catalog.options;
+      let price = flower.price;
+
+      if (flower.hasSizeOptions) {
+        const s = opts.sunflowerSizes.find((x) => x.id === state.size);
+        if (s) price = s.price;
+      }
+      if (flower.hasColorOptions) {
+        const c = opts.roseColors.find((x) => x.id === state.color);
+        if (c) price += c.priceDelta;
+      }
+      const d = opts.designs.find((x) => x.id === state.design);
+      if (d) price += d.priceDelta;
+      const w = opts.wrappingPapers.find((x) => x.id === state.wrap);
+      if (w) price += w.priceDelta;
+      state.extras.forEach((eid) => {
+        const e = opts.extras.find((x) => x.id === eid);
+        if (e) price += e.price;
+      });
+      return price;
+    }
+
+    function updateSummary() {
+      const opts = catalog.options;
+      const total = computePrice();
+      document.getElementById('totalPrice').textContent = `₹${total}`;
+      document.getElementById('addBtn').textContent = `Add to Cart — ₹${total}`;
+      document.getElementById('addBtn').dataset.origText = `Add to Cart — ₹${total}`;
+
+      const design = opts.designs.find((x) => x.id === state.design);
+      const wrap = opts.wrappingPapers.find((x) => x.id === state.wrap);
+      const color = opts.roseColors.find((x) => x.id === state.color);
+      const size = opts.sunflowerSizes.find((x) => x.id === state.size);
+
+      document.getElementById('selectedDesignName').textContent = design ? design.name : '';
+      document.getElementById('selectedWrapName').textContent = wrap ? wrap.name : '';
+      if (flower.hasColorOptions && color) {
+        document.getElementById('selectedColorName').textContent = color.name;
+        document.getElementById('overlayDot').style.background = color.hex;
+        document.getElementById('overlayText').textContent = `${color.name} • ${wrap.name}`;
+      } else if (flower.hasSizeOptions && size) {
+        document.getElementById('selectedSizeName').textContent = `${size.name} (${size.stems} stems)`;
+        document.getElementById('overlayDot').style.background = wrap.hex;
+        document.getElementById('overlayText').textContent = `${size.name} • ${wrap.name}`;
+      } else {
+        document.getElementById('overlayDot').style.background = wrap.hex;
+        document.getElementById('overlayText').textContent = `${design.name} • ${wrap.name}`;
+      }
+    }
+
+    function renderOptionControls() {
+      const opts = catalog.options;
+
+      if (flower.hasColorOptions) {
+        document.getElementById('colorGroup').style.display = 'block';
+        document.getElementById('colorRow').innerHTML = opts.roseColors.map((c) => `
+          <button type="button" class="color-btn ${state.color === c.id ? 'active' : ''}" onclick="setOpt('color', '${c.id}')">
+            <span class="dot" style="background:${c.hex}"></span>
+            ${BloomApp.escapeHtml(c.name)} ${c.priceDelta ? `(+₹${c.priceDelta})` : ''}
+          </button>
+        `).join('');
+      }
+
+      if (flower.hasSizeOptions) {
+        document.getElementById('sizeGroup').style.display = 'block';
+        document.getElementById('sizeGrid').innerHTML = opts.sunflowerSizes.map((s) => `
+          <button type="button" class="choice-card ${state.size === s.id ? 'active' : ''}" onclick="setOpt('size', '${s.id}')">
+            <strong>${BloomApp.escapeHtml(s.name)}</strong>
+            <small>${BloomApp.escapeHtml(s.desc)}</small>
+            <span class="choice-price">₹${s.price}</span>
+          </button>
+        `).join('');
+      }
+
+      document.getElementById('designGrid').innerHTML = opts.designs.map((d) => `
+        <button type="button" class="choice-card ${state.design === d.id ? 'active' : ''}" onclick="setOpt('design', '${d.id}')">
+          <strong>${d.icon} ${BloomApp.escapeHtml(d.name)}</strong>
+          <small>${BloomApp.escapeHtml(d.desc)}</small>
+          <span class="choice-price">${d.priceDelta ? `+₹${d.priceDelta}` : 'Included'}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('wrapGrid').innerHTML = opts.wrappingPapers.map((w) => `
+        <button type="button" class="wrap-btn ${state.wrap === w.id ? 'active' : ''}" onclick="setOpt('wrap', '${w.id}')">
+          <span class="wrap-square" style="background:${w.hex}"></span>
+          <span>${BloomApp.escapeHtml(w.name)} ${w.priceDelta ? `(+₹${w.priceDelta})` : ''}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('extrasGrid').innerHTML = opts.extras.map((e) => `
+        <button type="button" class="extra-chip ${state.extras.includes(e.id) ? 'active' : ''}" onclick="toggleExtra('${e.id}')">
+          ${e.emoji} ${BloomApp.escapeHtml(e.name)} (+₹${e.price})
+        </button>
+      `).join('');
+
+      updateSummary();
+    }
+
+    function setOpt(key, val) {
+      state[key] = val;
+      renderOptionControls();
+    }
+
+    function toggleExtra(id) {
+      const idx = state.extras.indexOf(id);
+      if (idx === -1) state.extras.push(id);
+      else state.extras.splice(idx, 1);
+      renderOptionControls();
+    }
+
+    function addSelectedToCart(btn) {
+      const opts = catalog.options;
+      const payloadOpts = {
+        design: state.design,
+        wrap: state.wrap,
+        extras: [...state.extras],
+      };
+      const labels = [];
+
+      if (flower.hasColorOptions) {
+        payloadOpts.color = state.color;
+        labels.push(opts.roseColors.find((c) => c.id === state.color).name);
+      }
+      if (flower.hasSizeOptions) {
+        payloadOpts.size = state.size;
+        const sz = opts.sunflowerSizes.find((s) => s.id === state.size);
+        labels.push(`${sz.name} (${sz.stems} stems)`);
+      }
+      labels.push(opts.designs.find((d) => d.id === state.design).name);
+      labels.push(opts.wrappingPapers.find((w) => w.id === state.wrap).name);
+      state.extras.forEach((eid) => {
+        labels.push(opts.extras.find((e) => e.id === eid).name);
+      });
+
+      BloomApp.addProduct(flower.productId, btn, payloadOpts, {
+        unitPrice: computePrice(),
+        details: labels.join(' • '),
+      });
+    }
+
+    (async () => {
+      catalog = await BloomApp.init('collection');
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('flower') || 'roses';
+      flower = catalog.collections.find((f) => f.slug === slug) || catalog.collections[0];
+
+      document.title = `${flower.title} — Bloom & Co.`;
+      document.getElementById('crumbName').textContent = flower.name;
+      document.getElementById('catEyebrow').textContent = flower.catLabel;
+      document.getElementById('flowerTitle').textContent = `${flower.emoji} ${flower.title}`;
+      document.getElementById('flowerSub').textContent = flower.subtitle;
+      document.getElementById('ratingText').textContent = `★ ${flower.rating} (${flower.reviews} reviews)`;
+      document.getElementById('careTip').textContent = `Care Tip: ${flower.careTip}`;
+
+      const img = document.getElementById('flowerImg');
+      img.src = flower.img;
+      img.alt = flower.title;
+      img.onerror = () => {
+        img.remove();
+        document.getElementById('photoFrame').insertAdjacentHTML('afterbegin', `<span>${flower.emoji}</span>`);
+      };
+
+      document.getElementById('otherGrid').innerHTML = catalog.collections
+        .filter((f) => f.slug !== flower.slug)
+        .map((f) => `
+          <a class="other-tile" href="/collection.html?flower=${f.slug}">
+            <span style="font-size:20px">${f.emoji}</span>
+            <span>${BloomApp.escapeHtml(f.name)}</span>
+          </a>
+        `).join('');
+
+      renderOptionControls();
+    })();
+  </script>
+</body>
+</html>

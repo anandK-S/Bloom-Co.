@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create My Own Bouquet — Bloom &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared.css" />
+  <style>
+    .builder-hero {
+      padding: 40px 6% 24px;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .builder-hero h1 { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(28px, 3.8vw, 44px); font-weight: 600; margin-bottom: 8px; }
+    .builder-hero p { color: var(--muted); font-size: 14.5px; max-width: 580px; }
+
+    .builder-layout {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 6% 56px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(47, 51, 46, 0.03);
+    }
+    .step-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .step-head h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 600; }
+    .step-num { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--sage-dark); background: var(--sage-soft); padding: 4px 10px; border-radius: 999px; }
+
+    .stems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .stem-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1.5px solid var(--sand);
+      border-radius: 14px;
+      background: var(--linen);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .stem-row.has-qty { border-color: var(--sage); background: var(--sage-soft); }
+    .stem-meta { display: flex; align-items: center; gap: 8px; }
+    .stem-meta span.em { font-size: 22px; }
+    .stem-meta strong { display: block; font-size: 13px; color: var(--ink); }
+    .stem-meta small { font-size: 11px; color: var(--muted); }
+    .stem-ctrl { display: flex; align-items: center; gap: 6px; }
+    .stem-ctrl button { width: 26px; height: 26px; border: 1px solid var(--sand); background: #fff; border-radius: 8px; cursor: pointer; font-weight: 700; color: var(--ink); }
+    .stem-ctrl span { min-width: 18px; text-align: center; font-size: 13px; font-weight: 700; }
+
+    .pill-row { display: flex; flex-wrap: wrap; gap: 9px; }
+    .opt-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid var(--sand);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .opt-pill.active { border-color: var(--sage); background: var(--sage-soft); color: var(--sage-dark); }
+    .dot { width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.12); }
+    .sq { width: 18px; height: 18px; border-radius: 5px; border: 1px solid rgba(0,0,0,0.12); }
+
+    /* Sticky Live Preview */
+    .preview-card {
+      position: sticky;
+      top: 86px;
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(47, 51, 46, 0.08);
+    }
+    .bouquet-stage {
+      height: 220px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 50% 30%, #fffdfb 0%, #f5efe6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border: 1px solid #efe8de;
+    }
+    .flowers-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      max-width: 170px;
+      gap: 2px;
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: -14px;
+      z-index: 2;
+      animation: clusterFloat 4s ease-in-out infinite;
+    }
+    @keyframes clusterFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .wrap-cone {
+      width: 140px;
+      height: 92px;
+      clip-path: polygon(0 0, 100% 0, 74% 100%, 26% 100%);
+      border-radius: 6px;
+      transition: background 0.35s ease;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+    }
+    .ribbon-tie {
+      width: 68px;
+      height: 12px;
+      border-radius: 999px;
+      margin-top: -42px;
+      z-index: 4;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+      transition: background 0.3s ease;
+    }
+    .stage-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--sand);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .summary-lines { border-top: 1px solid #f2ede6; border-bottom: 1px solid #f2ede6; padding: 12px 0; margin-bottom: 14px; font-size: 12.5px; }
+    .sum-row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; color: var(--muted); }
+    .sum-row strong { color: var(--ink); }
+    .total-line { display: flex; justify-content: space-between; font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 14px; }
+
+    @media (max-width: 900px) {
+      .builder-layout { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+    }
+    @media (max-width: 640px) {
+      .builder-hero, .builder-layout { padding-left: 4%; padding-right: 4%; }
+      .step-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="siteHeader"></div>
+
+  <section class="builder-hero">
+    <div class="eyebrow">Bespoke Bouquet Studio</div>
+    <h1>Create My Own Flower Bouquet</h1>
+    <p>Pick your favourite stems, choose rose colours, extra leaves, bouquet design, wrapping paper, and satin ribbon — price updates live and is verified server-side at checkout.</p>
+  </section>
+
+  <main class="builder-layout">
+    <div>
+      <!-- Step 1: Stems -->
+      <div class="step-card">
+        <div class="step-head">
+          <h2>Choose Base Flowers &amp; Stems</h2>
+          <span class="step-num">Step 1</span>
+        </div>
+        <div id="stemsGrid" class="stems-grid"></div>
+      </div>
+
+      <!-- Step 2: Rose Color -->
+      <div class="step-card">
+        <div class="step-head">
+          <h2>Rose Colour Option</h2>
+          <span class="step-num">Step 2</span>
+        </div>
+        <div id="roseColorsRow" class="pill-row"></div>
+      </div>
+
+      <!-- Step 3: Design -->
+      <div class="step-card">
+        <div class="step-head">
+          <h2>Bouquet Design</h2>
+          <span class="step-num">Step 3</span>
+        </div>
+        <div id="designsRow" class="pill-row"></div>
+      </div>
+
+      <!-- Step 4: Extras -->
+      <div class="step-card">
+        <div class="step-head">
+          <h2>Extra Flowers &amp; Leaves</h2>
+          <span class="step-num">Step 4</span>
+        </div>
+        <div id="extrasRow" class="pill-row"></div>
+      </div>
+
+      <!-- Step 5: Wrap -->
+      <div class="step-card">
+        <div class="step-head">
+          <h2>Wrapping Paper</h2>
+          <span class="step-num">Step 5</span>
+        </div>
+        <div id="wrapsRow" class="pill-row"></div>
+      </div>
+
+      <!-- Step 6: Ribbon -->
+      <div class="step-card">
+        <div class="step-head">
+          <h2>Ribbon &amp; Finishing Touch</h2>
+          <span class="step-num">Step 6</span>
+        </div>
+        <div id="ribbonsRow" class="pill-row"></div>
+      </div>
+    </div>
+
+    <!-- Live Preview Column -->
+    <aside class="preview-card">
+      <div class="bouquet-stage">
+        <span class="stage-tag" id="stageDesignTag">Hand-Tied Rustic</span>
+        <div class="flowers-cluster" id="flowerCluster">🌹🌻🌷</div>
+        <div class="wrap-cone" id="wrapCone" style="background:#d8c3a5;"></div>
+        <div class="ribbon-tie" id="ribbonTie" style="background:#efe8db;"></div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',Georgia,serif;font-size:21px;margin-bottom:4px;">Your Custom Bouquet</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;" id="stemCountLabel">0 stems selected</p>
+
+      <div class="summary-lines" id="summaryLines"></div>
+
+      <div class="total-line">
+        <span>Total</span>
+        <span id="builderTotal">₹0</span>
+      </div>
+
+      <button class="btn" style="width:100%;" onclick="addBuiltBouquet(this)">Add Custom Bouquet to Cart</button>
+    </aside>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="/pay-widget.js"></script>
+  <script src="/store-app.js"></script>
+  <script>
+    let catalog = null;
+    const state = {
+      stems: { 'stem-rose': 3, 'stem-sunflower': 1, 'stem-tulip': 2 },
+      roseColor: 'pink',
+      design: 'hand-tied',
+      wrap: 'sage-mist',
+      ribbon: 'satin-cream',
+      extras: ['eucalyptus'],
+    };
+
+    function adjustStem(id, delta) {
+      const next = (state.stems[id] || 0) + delta;
+      if (next <= 0) delete state.stems[id];
+      else if (next <= 30) state.stems[id] = next;
+      renderAll();
+    }
+
+    function setOpt(key, val) {
+      state[key] = val;
+      renderAll();
+    }
+
+    function toggleExtra(id) {
+      const idx = state.extras.indexOf(id);
+      if (idx === -1) state.extras.push(id);
+      else state.extras.splice(idx, 1);
+      renderAll();
+    }
+
+    function computeBuilder() {
+      const opts = catalog.options;
+      let total = opts.customBaseFee;
+      let stemCount = 0;
+      const lines = [{ label: 'Artisan Arranging Fee', val: `₹${opts.customBaseFee}` }];
+      const clusterIcons = [];
+      const stemSummary = [];
+
+      Object.entries(state.stems).forEach(([sid, qty]) => {
+        const stem = opts.customStems.find((s) => s.id === sid);
+        if (!stem || qty < 1) return;
+        let perStem = stem.price;
+        let name = stem.name.replace(' Stem', '');
+        if (stem.supportsColor) {
+          const col = opts.roseColors.find((c) => c.id === state.roseColor);
+          if (col) {
+            perStem += Math.round(col.priceDelta / 5);
+            name = `${col.name} Rose`;
+          }
+        }
+        const sub = perStem * qty;
+        total += sub;
+        stemCount += qty;
+        lines.push({ label: `${name} × ${qty}`, val: `₹${sub}` });
+        stemSummary.push(`${name} x${qty}`);
+        for (let i = 0; i < Math.min(qty, 4); i++) clusterIcons.push(stem.emoji);
+      });
+
+      const design = opts.designs.find((d) => d.id === state.design);
+      total += design.priceDelta;
+      lines.push({ label: `Design: ${design.name}`, val: design.priceDelta ? `₹${design.priceDelta}` : 'Free' });
+
+      const wrap = opts.wrappingPapers.find((w) => w.id === state.wrap);
+      total += wrap.priceDelta;
+      lines.push({ label: `Wrap: ${wrap.name}`, val: wrap.priceDelta ? `₹${wrap.priceDelta}` : 'Free' });
+
+      const ribbon = opts.ribbons.find((r) => r.id === state.ribbon);
+      total += ribbon.priceDelta;
+      if (ribbon.priceDelta) lines.push({ label: ribbon.name, val: `₹${ribbon.priceDelta}` });
+
+      state.extras.forEach((eid) => {
+        const ex = opts.extras.find((e) => e.id === eid);
+        if (!ex) return;
+        total += ex.price;
+        lines.push({ label: `${ex.emoji} ${ex.name}`, val: `₹${ex.price}` });
+        clusterIcons.push(ex.emoji);
+      });
+
+      return { total, stemCount, lines, clusterIcons, stemSummary, design, wrap, ribbon };
+    }
+
+    function renderAll() {
+      const opts = catalog.options;
+
+      document.getElementById('stemsGrid').innerHTML = opts.customStems.map((s) => {
+        const qty = state.stems[s.id] || 0;
+        return `
+          <div class="stem-row ${qty > 0 ? 'has-qty' : ''}">
+            <div class="stem-meta">
+              <span class="em">${s.emoji}</span>
+              <div><strong>${BloomApp.escapeHtml(s.name.replace(' Stem', ''))}</strong><small>₹${s.price}/stem</small></div>
+            </div>
+            <div class="stem-ctrl">
+              <button type="button" onclick="adjustStem('${s.id}', -1)">−</button>
+              <span>${qty}</span>
+              <button type="button" onclick="adjustStem('${s.id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('roseColorsRow').innerHTML = opts.roseColors.map((c) => `
+        <button type="button" class="opt-pill ${state.roseColor === c.id ? 'active' : ''}" onclick="setOpt('roseColor', '${c.id}')">
+          <span class="dot" style="background:${c.hex}"></span>${BloomApp.escapeHtml(c.name)}
+        </button>
+      `).join('');
+
+      document.getElementById('designsRow').innerHTML = opts.designs.map((d) => `
+        <button type="button" class="opt-pill ${state.design === d.id ? 'active' : ''}" onclick="setOpt('design', '${d.id}')">
+          ${d.icon} ${BloomApp.escapeHtml(d.name)} ${d.priceDelta ? `(+₹${d.priceDelta})` : ''}
+        </button>
+      `).join('');
+
+      document.getElementById('extrasRow').innerHTML = opts.extras.map((e) => `
+        <button type="button" class="opt-pill ${state.extras.includes(e.id) ? 'active' : ''}" onclick="toggleExtra('${e.id}')">
+          ${e.emoji} ${BloomApp.escapeHtml(e.name)} (+₹${e.price})
+        </button>
+      `).join('');
+
+      document.getElementById('wrapsRow').innerHTML = opts.wrappingPapers.map((w) => `
+        <button type="button" class="opt-pill ${state.wrap === w.id ? 'active' : ''}" onclick="setOpt('wrap', '${w.id}')">
+          <span class="sq" style="background:${w.hex}"></span>${BloomApp.escapeHtml(w.name)} ${w.priceDelta ? `(+₹${w.priceDelta})` : ''}
+        </button>
+      `).join('');
+
+      document.getElementById('ribbonsRow').innerHTML = opts.ribbons.map((r) => `
+        <button type="button" class="opt-pill ${state.ribbon === r.id ? 'active' : ''}" onclick="setOpt('ribbon', '${r.id}')">
+          <span class="dot" style="background:${r.hex}"></span>${BloomApp.escapeHtml(r.name)} ${r.priceDelta ? `(+₹${r.priceDelta})` : ''}
+        </button>
+      `).join('');
+
+      const calc = computeBuilder();
+      document.getElementById('stageDesignTag').textContent = calc.design.name;
+      document.getElementById('flowerCluster').textContent = calc.clusterIcons.length ? calc.clusterIcons.slice(0, 12).join('') : '🌿';
+      document.getElementById('wrapCone').style.background = calc.wrap.hex;
+      document.getElementById('ribbonTie').style.background = calc.ribbon.hex;
+      document.getElementById('stemCountLabel').textContent = `${calc.stemCount} flower stem${calc.stemCount === 1 ? '' : 's'} selected`;
+      document.getElementById('summaryLines').innerHTML = calc.lines.map((l) => `
+        <div class="sum-row"><span>${BloomApp.escapeHtml(l.label)}</span><strong>${l.val}</strong></div>
+      `).join('');
+      document.getElementById('builderTotal').textContent = calc.stemCount ? `₹${calc.total}` : '₹0';
+    }
+
+    function addBuiltBouquet(btn) {
+      const stemsPayload = Object.entries(state.stems)
+        .filter(([, q]) => q > 0)
+        .map(([id, qty]) => ({ id, qty }));
+
+      if (stemsPayload.length === 0) {
+        BloomApp.showToast('Please select at least 1 flower stem first.');
+        return;
+      }
+
+      const calc = computeBuilder();
+      const details = [
+        calc.stemSummary.join(', '),
+        calc.design.name,
+        calc.wrap.name,
+        ...state.extras.map((eid) => catalog.options.extras.find((e) => e.id === eid).name),
+      ].join(' • ');
+
+      BloomApp.addCustomBouquet(
+        {
+          name: 'Custom Flower Bouquet',
+          unitPrice: calc.total,
+          details,
+          emoji: '💐',
+          custom: {
+            stems: stemsPayload,
+            roseColor: state.roseColor,
+            design: state.design,
+            wrap: state.wrap,
+            ribbon: state.ribbon,
+            extras: [...state.extras],
+          },
+        },
+        btn
+      );
+    }
+
+    (async () => {
+      catalog = await BloomApp.init('builder');
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
